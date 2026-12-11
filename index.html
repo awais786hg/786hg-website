@@ -18,6 +18,9 @@
 .card-carousel{aspect-ratio:16/10}
 .carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1s ease}
 .carousel img.active{opacity:1}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:rgba(3,49,63,.55);color:#fff;font-size:22px;line-height:40px;text-align:center;padding:0;cursor:pointer;z-index:2;transition:background .2s}
+.carousel-arrow:hover,.carousel-arrow:focus-visible{background:rgba(3,49,63,.85)}
+.carousel-arrow.prev{left:12px}.carousel-arrow.next{right:12px}
 .carousel-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
 .carousel-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.4);cursor:pointer}
 .carousel-dots button.active{background:#FFFFFF}
@@ -231,7 +234,8 @@ document.querySelectorAll('.carousel').forEach(function(c,k){var imgs=c.querySel
 function show(n){imgs[i].classList.remove('active');d.children[i].classList.remove('active');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('active');d.children[i].classList.add('active');}
 imgs.forEach(function(_,n){var b=document.createElement('button');b.setAttribute('aria-label','Show photo '+(n+1));if(!n)b.className='active';b.onclick=function(){show(n);start();};d.appendChild(b);});
 function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){show(i+1);},5000);}
-c.addEventListener('mouseenter',function(){clearInterval(t);});c.addEventListener('mouseleave',start);setTimeout(start,k*1200);});
+var h=false;[['prev','\u2039','Previous photo',-1],['next','\u203A','Next photo',1]].forEach(function(a){var b=document.createElement('button');b.className='carousel-arrow '+a[0];b.textContent=a[1];b.setAttribute('aria-label',a[2]);b.onclick=function(){show(i+a[3]);if(h)clearInterval(t);else start();};c.appendChild(b);});
+c.addEventListener('mouseenter',function(){h=true;clearInterval(t);});c.addEventListener('mouseleave',function(){h=false;start();});setTimeout(start,k*1200);});
 </script>
 </body>
 </html>
