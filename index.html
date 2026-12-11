@@ -13,12 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-.hero-carousel{position:relative;height:420px;border-radius:10px;overflow:hidden;background:#03313F}
-.hero-carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1s ease}
-.hero-carousel img.active{opacity:1}
-.hero-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
-.hero-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
-.hero-dots button.active{background:#FFFFFF}
+.carousel{position:relative;overflow:hidden;background:#03313F}
+.hero-carousel{height:420px;border-radius:10px}
+.card-carousel{aspect-ratio:16/10}
+.carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1s ease}
+.carousel img.active{opacity:1}
+.carousel-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.carousel-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.4);cursor:pointer}
+.carousel-dots button.active{background:#FFFFFF}
 html{scroll-behavior:smooth}
 body{margin:0}
 section{scroll-margin-top:0}
@@ -55,19 +57,12 @@ a{color:#044A5E}a:hover{color:#8A6420}
 </div>
 </div>
 <div style="flex: 1 1 420px; min-width: 0">
-<div class="hero-carousel" aria-roledescription="carousel" aria-label="Our hotels">
-<img class="active" src="images/staybridge-suite.jpg" alt="Suite with full kitchen at Staybridge Suites Cincinnati East">
-<img src="images/staybridge-exterior.jpg" alt="Staybridge Suites Cincinnati East exterior" loading="lazy">
-<img src="images/home2-exterior.jpg" alt="Home2 Suites Indianapolis Northwest exterior" loading="lazy">
-<div class="hero-dots"></div>
+<div class="carousel hero-carousel" aria-roledescription="carousel" aria-label="Photos">
+<img class="active" src="images/general-lobby.jpg" alt="Hotel lobby with fireplace and lounge seating">
+<img src="images/general-king-studio.jpg" alt="King studio suite with kitchen">
+<img src="images/general-pool.jpg" alt="Indoor pool">
+<img src="images/general-firepit.jpg" alt="Outdoor patio with fire pit">
 </div>
-<script>
-(function(){var c=document.querySelector('.hero-carousel');if(!c)return;var imgs=c.querySelectorAll('img'),d=c.querySelector('.hero-dots'),i=0,t;
-function show(n){imgs[i].classList.remove('active');d.children[i].classList.remove('active');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('active');d.children[i].classList.add('active');}
-imgs.forEach(function(_,n){var b=document.createElement('button');b.setAttribute('aria-label','Show photo '+(n+1));if(!n)b.className='active';b.onclick=function(){show(n);start();};d.appendChild(b);});
-function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){show(i+1);},5000);}
-c.addEventListener('mouseenter',function(){clearInterval(t);});c.addEventListener('mouseleave',start);start();})();
-</script>
 </div>
 </div>
 </section>
@@ -104,7 +99,12 @@ c.addEventListener('mouseenter',function(){clearInterval(t);});c.addEventListene
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
 
 <article style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 12px rgba(4,74,94,0.10)">
-<img loading="lazy" src="images/staybridge-exterior.jpg" alt="Staybridge Suites Cincinnati East exterior" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block">
+<div class="carousel card-carousel" aria-roledescription="carousel" aria-label="Staybridge Suites Cincinnati East photos">
+<img class="active" src="images/staybridge-exterior-dusk.jpg" alt="Staybridge Suites Cincinnati East entrance at dusk" loading="lazy">
+<img src="images/staybridge-exterior-sunset.jpg" alt="Staybridge Suites Cincinnati East at sunset" loading="lazy">
+<img src="images/staybridge-one-bedroom.jpg" alt="One-bedroom suite at Staybridge Suites Cincinnati East" loading="lazy">
+<img src="images/staybridge-lobby.jpg" alt="Lobby at Staybridge Suites Cincinnati East" loading="lazy">
+</div>
 <div style="padding: 28px 30px 32px; display: flex; flex-direction: column; gap: 12px; flex: 1">
 <img src="images/staybridge-logo.png" alt="Staybridge Suites by IHG" style="height: 56px; width: auto; align-self: flex-start; display: block">
 <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; color: #8A6420">DEVELOPED BY 786 HOTELS</p>
@@ -120,7 +120,12 @@ c.addEventListener('mouseenter',function(){clearInterval(t);});c.addEventListene
 </article>
 
 <article style="background: #FFFFFF; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 12px rgba(4,74,94,0.10)">
-<img loading="lazy" src="images/home2-exterior.jpg" alt="Home2 Suites Indianapolis Northwest exterior" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block">
+<div class="carousel card-carousel" aria-roledescription="carousel" aria-label="Home2 Suites Indianapolis Northwest photos">
+<img class="active" src="images/home2-exterior.jpg" alt="Home2 Suites Indianapolis Northwest exterior" loading="lazy">
+<img src="images/home2-king-suite.jpg" alt="King suite at Home2 Suites Indianapolis Northwest" loading="lazy">
+<img src="images/home2-breakfast.jpg" alt="Inspired Table breakfast area at Home2 Suites Indianapolis Northwest" loading="lazy">
+<img src="images/home2-pool.jpg" alt="Indoor pool at Home2 Suites Indianapolis Northwest" loading="lazy">
+</div>
 <div style="padding: 28px 30px 32px; display: flex; flex-direction: column; gap: 12px; flex: 1">
 <img src="images/home2-logo.svg" alt="Home2 Suites by Hilton" style="height: 56px; width: auto; align-self: flex-start; display: block">
 <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; color: #8A6420">OWNED BY 786 HOTELS</p>
@@ -218,5 +223,12 @@ c.addEventListener('mouseenter',function(){clearInterval(t);});c.addEventListene
 </footer>
 
 </div>
+<script>
+document.querySelectorAll('.carousel').forEach(function(c,k){var imgs=c.querySelectorAll('img');if(imgs.length<2)return;var d=document.createElement('div'),i=0,t;d.className='carousel-dots';c.appendChild(d);
+function show(n){imgs[i].classList.remove('active');d.children[i].classList.remove('active');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('active');d.children[i].classList.add('active');}
+imgs.forEach(function(_,n){var b=document.createElement('button');b.setAttribute('aria-label','Show photo '+(n+1));if(!n)b.className='active';b.onclick=function(){show(n);start();};d.appendChild(b);});
+function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){show(i+1);},5000);}
+c.addEventListener('mouseenter',function(){clearInterval(t);});c.addEventListener('mouseleave',start);setTimeout(start,k*1200);});
+</script>
 </body>
 </html>
