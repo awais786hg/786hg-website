@@ -13,10 +13,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+.hero-carousel{position:relative;height:420px;border-radius:10px;overflow:hidden;background:#03313F}
+.hero-carousel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity 1s ease}
+.hero-carousel img.active{opacity:1}
+.hero-dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.hero-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}
+.hero-dots button.active{background:#FFFFFF}
 html{scroll-behavior:smooth}
 body{margin:0}
 section{scroll-margin-top:0}
-@media (max-width:600px){h1{font-size:2.4rem!important}h2{font-size:2rem!important}#top img{height:260px!important}}
+@media (max-width:600px){h1{font-size:2.4rem!important}h2{font-size:2rem!important}.hero-carousel{height:260px}}
 a{color:#044A5E}a:hover{color:#8A6420}
 </style>
 </head>
@@ -49,7 +55,19 @@ a{color:#044A5E}a:hover{color:#8A6420}
 </div>
 </div>
 <div style="flex: 1 1 420px; min-width: 0">
-<img src="images/staybridge-suite.jpg" alt="Suite with full kitchen at Staybridge Suites Cincinnati East" style="width: 100%; height: 420px; object-fit: cover; border-radius: 10px; display: block">
+<div class="hero-carousel" aria-roledescription="carousel" aria-label="Our hotels">
+<img class="active" src="images/staybridge-suite.jpg" alt="Suite with full kitchen at Staybridge Suites Cincinnati East">
+<img src="images/staybridge-exterior.jpg" alt="Staybridge Suites Cincinnati East exterior" loading="lazy">
+<img src="images/home2-exterior.jpg" alt="Home2 Suites Indianapolis Northwest exterior" loading="lazy">
+<div class="hero-dots"></div>
+</div>
+<script>
+(function(){var c=document.querySelector('.hero-carousel');if(!c)return;var imgs=c.querySelectorAll('img'),d=c.querySelector('.hero-dots'),i=0,t;
+function show(n){imgs[i].classList.remove('active');d.children[i].classList.remove('active');i=(n+imgs.length)%imgs.length;imgs[i].classList.add('active');d.children[i].classList.add('active');}
+imgs.forEach(function(_,n){var b=document.createElement('button');b.setAttribute('aria-label','Show photo '+(n+1));if(!n)b.className='active';b.onclick=function(){show(n);start();};d.appendChild(b);});
+function start(){clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){show(i+1);},5000);}
+c.addEventListener('mouseenter',function(){clearInterval(t);});c.addEventListener('mouseleave',start);start();})();
+</script>
 </div>
 </div>
 </section>
